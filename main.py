@@ -14,7 +14,9 @@ from src.utils.train_utils import get_num_gaussians_from_checkpoint
 
 import torch.multiprocessing
 torch.multiprocessing.set_sharing_strategy('file_system')
-torch.autograd.set_detect_anomaly(True)
+# Anomaly detection makes training several times slower; disable with MANUS_DETECT_ANOMALY=0.
+if os.environ.get("MANUS_DETECT_ANOMALY", "1") == "1":
+    torch.autograd.set_detect_anomaly(True)
 
 os.environ['SLURM_JOB_NAME'] = 'bash'
 torch.set_float32_matmul_precision('medium')  # 'high'

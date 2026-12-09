@@ -3,8 +3,8 @@
 SUBJECT=$1
 EXP_NAME=$2
 
-DATA_DIR="dataset"
-EXP_DIR="outputs/hand/${SUBJECT}/${EXP_NAME}"
+DATA_DIR="${DATA_DIR:-dataset}"
+EXP_DIR="${EXP_DIR:-outputs/hand}/${SUBJECT}/${EXP_NAME}"
 ROOT_DIR="${DATA_DIR}/${SUBJECT}/actions_hdf5"
 
 WIDTH=1280
@@ -19,7 +19,7 @@ python main.py --config-name HAND_GAUSSIAN \
     trainer.gpus=[0] \
     trainer.num_workers=4 \
     trainer.accum_iter=1 \
-    trainer.pl_vars.max_steps=50000 \
+    trainer.pl_vars.max_steps=${MAX_STEPS:-50000} \
     +trainer.pl_vars.check_val_every_n_epoch=1 \
     train_dataset.opts.num_time_steps=1 \
     train_dataset.opts.subject=$SUBJECT \
@@ -44,5 +44,7 @@ python main.py --config-name HAND_GAUSSIAN \
     model.opts.grid_res=128 \
     model.opts.densify_until_step=47000
 
-bash scripts/train/inference_hand.sh $SUBJECT $EXP_NAME
+if [ "${SKIP_INFERENCE:-0}" != "1" ]; then
+  bash scripts/train/inference_hand.sh $SUBJECT $EXP_NAME
+fi
 

@@ -2,13 +2,13 @@
 
 SUBJECT=$1
 
-DATA_DIR="/media/rana/Balthazar/3Dreconstruction/manus/dataset"
-EXP_DIR="outputs/object"
+DATA_DIR="${DATA_DIR:-/media/rana/Balthazar/3Dreconstruction/manus/dataset}"
+EXP_DIR="${EXP_DIR:-outputs/object}"
 ROOT_DIR="${DATA_DIR}/${SUBJECT}"
 CALIB_DIR="${ROOT_DIR}/calib.object"
 
 ## For all the objects we want to train
-OBJS=("bags2")
+OBJS=(${OBJS:-bags2})  # override: OBJS="bags2 mug1"
 for OBJ_NAME in "${OBJS[@]}"
 do
   echo "Training $OBJ_NAME"
@@ -25,7 +25,7 @@ do
       trainer.num_workers=4 \
       train_dataset.opts.split_ratio=0.98 \
       trainer.pl_vars.accumulate_grad_batches=1 \
-      trainer.pl_vars.max_steps=25000 \
+      trainer.pl_vars.max_steps=${MAX_STEPS:-25000} \
       train_dataset.opts.subject=$SUBJECT \
       train_dataset.opts.root_dir=$OBJ_DIR \
       train_dataset.opts.params_dir=$CALIB_DIR \
@@ -40,5 +40,7 @@ do
 
 ## Inference on novel views requires downloading the Blender
 ## Set the BLENDER_PATH in the inference-object.sh
-bash scripts/train/inference_object.sh $SUBJECT $OBJ_NAME $EXP_OBJ_DIR
+if [ "${SKIP_INFERENCE:-0}" != "1" ]; then
+  bash scripts/train/inference_object.sh $SUBJECT $OBJ_NAME $EXP_OBJ_DIR
+fi
 done

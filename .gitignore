@@ -16,6 +16,9 @@ AGENTS.md
 
 # Distribution / packaging
 submodules/diff-gaussian-mlp-max-rasterization/third_party*
+submodules/simple-knn/
+dataset/
+outputs/
 grasp_data/*
 MANUS_data/*
 mano_vis/*
