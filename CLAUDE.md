@@ -6,7 +6,7 @@ MANUS (grasp capture with articulated 3D Gaussians) extended with **neural primi
 
 - **Never add Claude attribution to commits or PRs.** No `Co-Authored-By: Claude`, no "Generated with Claude Code". Commits go under the user's own git identity only.
 - Commit or push only when asked.
-- Remotes: `origin` = the user's fork (`its-abdou/manus_neural`, SSH). `upstream` = supervisor's repo (`BalthazarTack/manus_neural`). **Never push to `upstream`.**
+- Remotes: `origin` = the user's fork (`its-abdou/manus_neural`, HTTPS via `gh` credentials; their SSH key is not on GitHub). `upstream` = supervisor's repo (`BalthazarTack/manus_neural`). **Never push to `upstream`.**
 - `correct_mlp_input` pulls from `upstream`, pushes to `origin` (`pushRemote`). It is the supervisor's latest branch; do own work on separate branches off `upstream/correct_mlp_input`.
 
 ## Layout (only what matters)
